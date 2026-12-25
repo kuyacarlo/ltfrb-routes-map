@@ -1,0 +1,25 @@
+{
+  "_comment": "Alias dictionary for terminal text. Keys are terminal spellings (or tokens) replaced before the geocode-cache lookup; the value is the spelling that actually exists as a key in web/geocode-cache.json (\"\" drops a token). Substitution is one pass, longest key first, on token boundaries only — 'STA.' would rewrite 'STA. MARIA' but never 'STAR CITY'. Only add an alias whose target cache entry is unambiguous for the routes that use it: bare province-level names like 'STA MARIA' or 'SAN ISIDRO' resolve to the wrong province, so those terminals stay unresolved rather than aliased. Validate with: python scripts/overrides.py --check",
+
+  "_comment_proper": "PDF terminals carry a 'PROPER' suffix that the cache keys do not",
+
+  "LUCENA CITY PROPER": "LUCENA CITY",
+  "PTO PRINCESA CITY PROPER": "PUERTO PRINCESA CITY",
+  "LIPA CITY PROPER": "LIPA CITY",
+  "BATANGAS CITY PROPER": "BATANGAS CITY",
+  "ANTIPOLO CITY PROPER": "ANTIPOLO CITY",
+  "CALAPAN CITY PROPER": "CALAPAN CITY",
+  "SAN PABLO CITY PROPER": "SAN PABLO CITY",
+  "ILOILO CITY PROPER": "ILOILO CITY",
+  "SILAY CITY PROPER": "SILAY CITY",
+  "MONTALBAN PROPER": "MONTALBAN",
+  "TUBLAY PROPER": "TUBLAY",
+
+  "_comment_brgy": "barangay prefixes where the remaining name is unambiguous in its region",
+
+  "BRGY. PALIPARAN": "PALIPARAN",
+  "BRGY. TAWANG": "TAWANG",
+  "BRGY.DEPARO": "DEPARO",
+  "BRGY BUCAYAO": "BUCAYAO",
+  "BRGY. LEGASPI": "LEGASPI"
+}

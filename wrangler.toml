@@ -1,0 +1,10 @@
+name = "ltfrb-routes-map"
+compatibility_date = "2026-12-25"
+
+routes = [
+  { pattern = "ltfrb.kuyacarlo.dev", custom_domain = true },
+]
+
+# Static map -> Cloudflare Workers Static Assets (same pattern as portfolio).
+[assets]
+directory = "./dist/web"

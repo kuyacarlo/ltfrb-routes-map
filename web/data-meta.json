@@ -1,0 +1,16 @@
+{
+  "last_updated": "2026-12-25T05:43:51.171628+00:00",
+  "route_count": 6502,
+  "source_files": [
+    "PUJ Routes with Consolidated Entities.csv",
+    "PUJ Routes without Consolidated Entities.csv",
+    "UVE Routes with Consolidated Entities.csv",
+    "UVE Routes without Consolidated Entities.csv"
+  ],
+  "pipeline": {
+    "routes": "scripts/consolidate.py (output/**/*.csv \u2192 routes.json)",
+    "geocode": "scripts/geocode.py (OSM Nominatim + web/overrides.json)",
+    "geo": "scripts/build_geo.py (routes + cache + overrides \u2192 geo.json)",
+    "geometry": "scripts/route_geometry.py (OSRM \u2192 geometry.json)"
+  }
+}

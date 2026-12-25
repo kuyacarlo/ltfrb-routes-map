@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  pipeline:
+    runs-on: native
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        run: |
+          if ! command -v uv >/dev/null 2>&1; then
+            curl -LsSf https://astral.sh/uv/install.sh | sh
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          fi
+          uv --version
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Parser regression tests
+        run: uv run pytest -q
+
+      - name: Compile check
+        run: uv run python -m py_compile 01.py 02.py 03.py scripts/*.py
+
+      - name: Consolidation smoke test (requires committed web/routes.json)
+        run: |
+          test -s web/routes.json
+          uv run python -c "import json; d=json.load(open('web/routes.json')); assert len(d) > 5000, len(d)"
+
+      - name: Geo build smoke test
+        run: |
+          uv run python scripts/build_geo.py
+          test -s web/geo.json
