@@ -13,4 +13,4 @@ Route names and regulatory status come from LTFRB-published route lists. Endpoin
 
 - Source repository: https://github.com/kuyacarlo/ltfrb-routes-map
 - Dataset (GeoJSON + Parquet): https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map
-- Live map: https://ltfrb.kuyacarlo.dev
+- Live map: https://ruta.kuyacarlo.dev

@@ -118,7 +118,7 @@ print(len(routes["features"]), len(line_routes), len(endpoints["features"]))
 - **Geocoding:** OpenStreetMap Nominatim, with hand-validated `overrides.json` and `aliases.json` in the source repository.
 - **Road geometry:** OSRM demo routing between resolved endpoints.
 - **Pipeline and map:** `https://github.com/kuyacarlo/ltfrb-routes-map`
-- **Live map:** `https://ltfrb.kuyacarlo.dev`
+- **Live map:** `https://ruta.kuyacarlo.dev`
 - **Hugging Face Space:** `https://huggingface.co/spaces/kuyacarlo/ltfrb-routes-map`
 
 ## License and attribution

@@ -2,7 +2,7 @@
 
 ## Current state
 
-Static Leaflet map + filterable list of 6,502 LTFRB public-utility-vehicle routes parsed from source PDFs. The map is live at <https://ltfrb.kuyacarlo.dev> and mirrored as a static Hugging Face Space; the snapshot is published as a dataset with GeoJSON + Parquet at <https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map>. No backend, no build step.
+Static Leaflet map + filterable list of 6,502 LTFRB public-utility-vehicle routes parsed from source PDFs. The map is live at <https://ruta.kuyacarlo.dev> and mirrored as a static Hugging Face Space; the snapshot is published as a dataset with GeoJSON + Parquet at <https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map>. No backend, no build step.
 
 ## Already complete
 

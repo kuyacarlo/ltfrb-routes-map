@@ -8,7 +8,7 @@ routes, built on top of the archived `pub-routes` ETL pipeline.
 
 | Surface | URL |
 |---|---|
-| Live map | <https://ltfrb.kuyacarlo.dev> |
+| Live map | <https://ruta.kuyacarlo.dev> |
 | Hugging Face Space | <https://huggingface.co/spaces/kuyacarlo/ltfrb-routes-map> |
 | Dataset (GeoJSON + Parquet) | <https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map> |
 | Source repository | <https://github.com/kuyacarlo/ltfrb-routes-map> |
@@ -107,7 +107,7 @@ make verify-public       # check dataset, live map, and Space against web/data-m
 - **Cloudflare**: `scripts/deploy_map.sh` uses wrangler's default OAuth profile
   (or `CLOUDFLARE_API_TOKEN`) with the magallanes account; override
   `CLOUDFLARE_ACCOUNT_ID` if needed.
-- `make deploy-map` binds custom domain `ltfrb.kuyacarlo.dev` from `wrangler.toml`.
+- `make deploy-map` binds custom domain `ruta.kuyacarlo.dev` from `wrangler.toml`.
 - The dataset bundle is ~26 MB; the Space serves gzipped JSON (~4.1 MB initial
   transfer) instead of the 17.2 MB `geometry.json`.
 

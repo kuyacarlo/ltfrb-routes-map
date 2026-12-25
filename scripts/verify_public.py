@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_META = ROOT / "web" / "data-meta.json"
 DEFAULT_DATASET = "kuyacarlo/ltfrb-routes-map"
 DEFAULT_SPACE = "kuyacarlo/ltfrb-routes-map"
-DEFAULT_LIVE = "https://ltfrb.kuyacarlo.dev"
+DEFAULT_LIVE = "https://ruta.kuyacarlo.dev"
 DATASET_FILES = {
     "README.md",
     "data/routes.geojson",
