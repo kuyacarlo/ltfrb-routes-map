@@ -21,7 +21,7 @@ Static Leaflet map + filterable list of 6,502 LTFRB public-utility-vehicle route
 - **Route search by terminal** — "trips from X to Y" using parsed endpoints, with region-aware matching; currently text search only.
 - **Mobile UX pass** — bottom-sheet route details and touch-friendly filters.
 - **Accessibility** — full keyboard route list navigation, map marker alternatives, colorblind-safe status palette audit.
-- **CI for generated data** — validate `routes.json` / `geo.json` / dataset export schema on every commit; current Forgejo Actions runs are pending/cancelled.
+- **CI for generated data** — extend GitHub Actions to validate the exported dataset schema (`routes.geojson`, `endpoints.geojson`, `routes.parquet` counts) on every commit; current CI runs parser tests, compile check, consolidation and geo smoke tests.
 
 ### P2 — later
 

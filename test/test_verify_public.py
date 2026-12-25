@@ -64,7 +64,8 @@ def _parquet_bytes(rows):
 def _surface_map(base, n):
     return {
         base + "/": "<title>LTFRB Route Explorer</title> "
-                    "<a href='https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map'>data</a>",
+                    "<a href='https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map'>data</a> "
+                    "<a href='https://github.com/kuyacarlo/ltfrb-routes-map'>source</a>",
         base + "/data-meta.json": {"route_count": n, "last_updated": META["last_updated"]},
         base + "/routes.json.gz": _routes_bytes([{"id": i} for i in range(n)]),
     }

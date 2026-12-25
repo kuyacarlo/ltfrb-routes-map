@@ -11,7 +11,7 @@ routes, built on top of the archived `pub-routes` ETL pipeline.
 | Live map | <https://ltfrb.kuyacarlo.dev> |
 | Hugging Face Space | <https://huggingface.co/spaces/kuyacarlo/ltfrb-routes-map> |
 | Dataset (GeoJSON + Parquet) | <https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map> |
-| Source repository | <https://forge.kuyacarlo.dev/kuyacarlo/ltfrb-routes-map> |
+| Source repository | <https://github.com/kuyacarlo/ltfrb-routes-map> |
 
 **Data honesty note:** the source PDFs contain route *names* and regulatory
 status only — no coordinates, no stop lists, no fares. This site plots endpoints

@@ -97,6 +97,8 @@ def check_surface(session, label: str, base_url: str, expected_meta: dict) -> st
         raise CheckError(f"{label}: HTML missing LTFRB Route Explorer marker")
     if "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map" not in html:
         raise CheckError(f"{label}: HTML missing dataset link")
+    if "https://github.com/kuyacarlo/ltfrb-routes-map" not in html:
+        raise CheckError(f"{label}: HTML missing GitHub source link")
 
     meta = get_json(session, base + "/data-meta.json")
     if meta.get("route_count") != expected_meta["route_count"]:

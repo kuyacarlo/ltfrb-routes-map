@@ -117,7 +117,7 @@ print(len(routes["features"]), len(line_routes), len(endpoints["features"]))
 - **Route metadata:** LTFRB, *List of Routes with or without Consolidated Entities*, `https://ltfrb.gov.ph/routes-with-consolidated-entities/`. Snapshot parsed from the four published regional PDF categories.
 - **Geocoding:** OpenStreetMap Nominatim, with hand-validated `overrides.json` and `aliases.json` in the source repository.
 - **Road geometry:** OSRM demo routing between resolved endpoints.
-- **Pipeline and map:** `https://forge.kuyacarlo.dev/kuyacarlo/ltfrb-routes-map`
+- **Pipeline and map:** `https://github.com/kuyacarlo/ltfrb-routes-map`
 - **Live map:** `https://ltfrb.kuyacarlo.dev`
 - **Hugging Face Space:** `https://huggingface.co/spaces/kuyacarlo/ltfrb-routes-map`
 
