@@ -52,3 +52,9 @@ out.jsonl
 !web/overrides.json
 !web/aliases.json
 !web/data-meta.json
+
+# Local agent/scratch artifacts
+.worktrees/
+tmp_plots/
+HANDOFF/
+reference/
