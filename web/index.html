@@ -56,44 +56,45 @@
 <div id="side">
   <header>
     <h1>LTFRB Route Explorer</h1>
-    <div class="sub">Public utility vehicle routes · data as published by LTFRB · endpoints geocoded via OpenStreetMap Nominatim</div>
+    <div class="sub">Jeepney (PUJ) &amp; UV Express routes from official LTFRB lists · approximate map pins · bus routes not included yet</div>
   </header>
   <div id="filters">
     <select id="fRegion" aria-label="Filter by region"><option value="">All regions</option></select>
-    <select id="fType" aria-label="Filter by vehicle type"><option value="">PUJ + UVEX</option><option value="PUJ">PUJ</option><option value="UVX">UVEX</option></select>
-    <select id="fStatus" aria-label="Filter by route status"><option value="">All statuses</option></select>
-    <select id="fGeo" aria-label="Filter by map status"><option value="">Any map status</option><option value="both">Both ends located</option><option value="partial">One end located</option><option value="none">Not located</option></select>
-    <input id="fQ" type="search" placeholder="Search route name, origin, destination, via…" aria-label="Search routes">
+    <select id="fType" aria-label="Filter by vehicle type"><option value="">All vehicles</option><option value="PUJ">Jeepney (PUJ)</option><option value="UVX">UV Express</option></select>
+    <select id="fStatus" aria-label="Filter by route status"><option value="">All approval statuses</option></select>
+    <select id="fGeo" aria-label="Filter by map accuracy"><option value="">Any map pin</option><option value="both">Both ends mapped</option><option value="partial">At least one end mapped</option><option value="none">Not on map yet</option></select>
+    <input id="fQ" type="search" placeholder="Search a place, route, or town…" aria-label="Search routes">
   </div>
   <div id="list" role="listbox" aria-label="Routes"></div>
   <div id="count" role="status" aria-live="polite"></div>
   <div id="tools">
-    <button id="fitBtn">Fit routes</button>
-    <button id="exportBtn">Export GeoJSON</button>
-    <button id="provBtn" aria-expanded="false">Data sources</button>
+    <button id="fitBtn">Zoom to results</button>
+    <button id="exportBtn">Download GeoJSON</button>
+    <button id="provBtn" aria-expanded="false">About this data</button>
   </div>
 </div>
 <div id="map"></div>
 <div id="notice"></div>
 <div id="provenance" role="region" aria-label="Data provenance">
-  <h3>Data sources &amp; limitations</h3>
-  <p>Route names and regulatory status come from LTFRB-published PDF lists (<span id="provSources"></span> source files).</p>
-  <p>Endpoints are parsed from route names and geocoded via <a href="https://nominatim.openstreetmap.org" target="_blank" rel="noopener">OSM Nominatim</a> (© OpenStreetMap contributors) plus manual overrides in <code>web/overrides.json</code>. Match quality varies; <em>city est.</em> marks city-level fallback coordinates.</p>
-  <p id="provGeo">Lines follow road geometry from the <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> demo server where available; routes without fetched geometry fall back to straight segments. No stops, fares, or schedules are published in the source data.</p>
-  <p>Machine-readable data: <a href="https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map" target="_blank" rel="noopener">GeoJSON + Parquet on Hugging Face</a> · <a href="https://github.com/kuyacarlo/ltfrb-routes-map" target="_blank" rel="noopener">source repository</a>.</p>
+  <h3>About this map (what's real vs. estimated)</h3>
+  <p><b>What's official:</b> Route names and vehicle types come from LTFRB PDF lists (<span id="provSources"></span> files). These lists cover jeepneys (PUJ) and UV Express — <b>city and provincial buses (PUB) are not in those lists yet</b>.</p>
+  <p><b>What's estimated:</b> The PDFs do not include GPS coordinates, stops, fares, or schedules. Start and end pins are matched using <a href="https://nominatim.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> plus manual fixes in <code>web/overrides.json</code>. <em>City approx.</em> means we only know the town or city center.</p>
+  <p id="provGeo">Solid lines follow roads from <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>. Dashed lines are straight guesses between two towns.</p>
+  <p>Open data: <a href="https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map" target="_blank" rel="noopener">Download dataset (Hugging Face)</a> · <a href="https://github.com/kuyacarlo/ltfrb-routes-map" target="_blank" rel="noopener">Source code</a>.</p>
   <p id="provUpdated" style="margin-top:6px"></p>
 </div>
 <div id="legend">
-  <div><span class="dot" style="background:#4da3ff"></span>Route (both ends geocoded)</div>
-  <div><span class="dot" style="background:#ffd479"></span>City-level estimate</div>
-  <div><span class="dot" style="background:#ff9d9d"></span>Unknown location</div>
+  <div><span class="dot" style="background:#4da3ff"></span>Pin matched to a place</div>
+  <div><span class="dot" style="background:#ffd479"></span>City center estimate</div>
+  <div><span class="dot" style="background:#ff9d9d"></span>Location not found</div>
+  <div style="color:var(--dim);margin-top:4px">Solid line = road path · Dashed = straight line</div>
 </div>
 <script>
 const MAX_DRAW = 1500; // cluster-aware; still cap polylines for perf
 
-const STATUS_BADGE = s => s==='geocoded' ? '<span class="badge b-geo">geocoded</span>'
-  : s==='city_estimate' ? '<span class="badge b-city">city est.</span>'
-  : '<span class="badge b-unk">unknown</span>';
+const STATUS_BADGE = s => s==='geocoded' ? '<span class="badge b-geo">mapped</span>'
+  : s==='city_estimate' ? '<span class="badge b-city">city approx.</span>'
+  : '<span class="badge b-unk">no pin</span>';
 
 // ---- Tile provider: OSM default, MapTiler optional via ?maptiler=KEY or localStorage ----
 function tileConfig() {
@@ -233,16 +234,17 @@ function select(id, scroll) {
   const r = ROUTES.find(x=>x.id===id); if (!r) return;
   const g = GEO[id];
   let latlng = [12.5, 122.5];
+  const vehicle = r.transpo_type === 'PUJ' ? 'Jeepney (PUJ)' : r.transpo_type === 'UVX' ? 'UV Express' : r.transpo_type;
   let html = `<div style="padding:12px 16px">
     <b>${esc(r.route_name)}</b><br>
-    <span style="color:var(--dim)">${esc(r.region_label)} · ${r.transpo_type} · ${esc(r.route_status_label)}</span><br><br>`;
+    <span style="color:#555">${esc(r.region_label)} · ${esc(vehicle)} · ${esc(r.route_status_label)}</span><br><br>`;
   if (g) {
-    for (const k of ['origin','destination']) {
-      const p=g[k]; html += `<div style="margin:4px 0"><b>${k}:</b> ${p?esc(p.name)+' <span class="badge '+(g[k+'_status']==='geocoded'?'b-geo':g[k+'_status']==='city_estimate'?'b-city':'b-unk')+'">'+g[k+'_status']+'</span>':'<span class="badge b-unk">unknown</span>'}</div>`;
+    for (const [k, label] of [['origin','From'],['destination','To']]) {
+      const p=g[k]; html += `<div style="margin:4px 0"><b>${label}:</b> ${p?esc(p.name)+' '+STATUS_BADGE(g[k+'_status']):STATUS_BADGE('unknown')}</div>`;
     }
-    if (r.via) html += `<div style="margin-top:6px;color:var(--dim);font-size:12px">Via: ${esc(r.via)}</div>`;
+    if (r.via) html += `<div style="margin-top:6px;color:#555;font-size:12px">Passes through: ${esc(r.via)}</div>`;
   }
-  html += `<div style="margin-top:8px;font-size:11px;color:var(--dim)">Source: ${esc(r.source_file)}</div></div>`;
+  html += `<div style="margin-top:8px;font-size:11px;color:#666">Official list: ${esc(r.source_file)}</div></div>`;
   const first = g && (g.origin||g.destination);
   if (first) latlng = [first.lat, first.lon];
   L.popup({maxWidth:340}).setLatLng(latlng).setContent(html).openOn(MAP);
@@ -339,9 +341,9 @@ Promise.all([
   if (META) {
     const n = Object.values(GEOM).filter(c=>Array.isArray(c)&&c.length>1).length;
     document.getElementById('provGeo').innerHTML =
-      `Lines follow road geometry from the <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> demo server where available (${n.toLocaleString()} routes); routes without fetched geometry fall back to straight segments. No stops, fares, or schedules are published in the source data.`;
+      `Solid lines follow roads from <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> (${n.toLocaleString()} routes). Dashed lines are straight guesses between two towns. No stops, fares, or schedules are published in the LTFRB PDFs.`;
     document.getElementById('provUpdated').textContent =
-      `Data refreshed ${META.last_updated ? new Date(META.last_updated).toLocaleDateString() : 'unknown'} — ${META.route_count?.toLocaleString() ?? ROUTES.length} routes from ${META.source_files?.length ?? '?'} LTFRB source files.`;
+      `Updated ${META.last_updated ? new Date(META.last_updated).toLocaleDateString() : 'unknown'} · ${META.route_count?.toLocaleString() ?? ROUTES.length} jeepney & UV Express routes.`;
   }
   const regions = [...new Set(routes.map(r=>r.region))].sort();
   for (const reg of regions) {
