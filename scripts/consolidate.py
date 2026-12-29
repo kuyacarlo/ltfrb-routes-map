@@ -89,8 +89,9 @@ def parse_terminals(route_name: str):
 
 def clean_route_name(name: str) -> str:
     """Normalize PDF-wrapped route names: collapse newlines/whitespace runs
-    into single spaces and trim stray punctuation left by line wraps."""
+    into single spaces, fix PDF mojibake, and trim stray wrap artifacts."""
     t = re.sub(r"\s+", " ", (name or "")).strip()
+    t = t.replace("\uff64", "Ñ")
     # De-hyphenate words split across PDF lines ("SAN ISI-\ndRO" → keep as-is;
     # only collapse obvious wrap artifacts: space before punctuation).
     t = re.sub(r"\s+([,.;:])", r"\1", t)
