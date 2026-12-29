@@ -684,13 +684,6 @@
     "STA CRUZ ZAMBALES": {
       "comment": "Legitimate cross-region destination: ALAMINOS - STA CRUZ ZAMBALES ends at Santa Cruz, Zambales (Region III); current STA CRUZ (Region IV-A) is wrong and all candidates (including Victory Liner Sta Cruz Terminal way/153300390) are outside expected Region I. Needs cross-region override."
     },
-    "STA MARIA": {
-      "lat": 17.367159,
-      "lon": 120.4823436,
-      "name": "Santa Maria, Ilocos Sur, Ilocos Region, 2705, Philippines",
-      "why": "Santa Maria town, Ilocos Sur; routes BANGUED - STA MARIA VIA NARVACAN and LAOAG - STA MARIA via Bagbag/Piddig/Suyo/Lubbot (eastern mountain route) converge on Santa Maria, Ilocos Sur; current Santa Maria, Isabela wrong.",
-      "osm": "node/198525762"
-    },
     "STA MARIA, SOLSONA": {
       "comment": "STA MARIA, SOLSONA is Brgy. Sta. Maria, Solsona, Ilocos Norte (route Laoag City - Sta Maria, Solsona); no candidates in bundle and current STA MARIA (Isabela) is wrong."
     },
@@ -702,6 +695,12 @@
     },
     "STO. ROSARIO, SAN JUAN": {
       "comment": "STO. ROSARIO, SAN JUAN is Brgy. Sto. Rosario, San Juan, La Union (route San Fernando - Sto. Rosario, San Juan); no candidates in bundle and current SAN JUAN (NCR) is wrong."
+    },
+    "BURGOS": {
+      "comment": "Ambiguous inside Region 1: bare BURGOS is used for Burgos, Ilocos Norte (Laoag), Burgos, Ilocos Sur (Vigan/Tagudin), and Burgos, La Union (San Fernando). Left unresolved rather than snapping all 5 routes to Burgos, Pangasinan."
+    },
+    "STA. MARIA": {
+      "comment": "Ambiguous inside Region 1: bare STA. MARIA is used for Santa Maria, Pangasinan (Dagupan/Urdaneta/Asingan) and Santa Maria, Ilocos Sur (Vigan/Tagudin/Bangued). Left unresolved rather than snapping Pangasinan routes 155 km north."
     }
   },
   "region_2_cagayan_valley": {
@@ -1053,6 +1052,13 @@
       "name": "Upper San Carlos Heights, Irisan, District 16, Tuba, Baguio, Cordillera Administrative Region, 2603, Philippines",
       "why": "Upper San Carlos Heights neighbourhood, Irisan, District 16, Baguio; matches Baguio Plaza-Upper San Carlos Heights route, replaces wrong San Carlos City, Negros Occidental",
       "osm": "node/9143386726"
+    },
+    "DAGUPAN": {
+      "lat": 17.4721951,
+      "lon": 121.4662568,
+      "name": "Dagupan Centro, Tabuk, Kalinga, Cordillera Administrative Region, 3800, Philippines",
+      "osm": "node/7565756669",
+      "why": "All 39 bare DAGUPAN origin routes in CAR serve Kalinga/Tabuk (KASC, Bulanao, Capitol, Calagdao, Tanudan, etc.); Pangasinan is spelled explicitly as DAGUPAN CITY, PANGASINAN."
     }
   },
   "region_3_central_luzon": {

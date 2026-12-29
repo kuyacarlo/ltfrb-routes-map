@@ -132,12 +132,12 @@ or provincial bus) routes**. To add official bus routes, use these sources:
 
 ## Known gaps
 
-- **Geocoding coverage is partial.** 7,170 endpoints are `geocoded`, 1,064 are
-  `city_estimate`, and 4,770 are `unknown`. Slang terminals are handled via
+- **Geocoding coverage is partial.** 7,153 endpoints are `geocoded`, 1,064 are
+  `city_estimate`, and 4,787 are `unknown`. Slang terminals are handled via
   `web/overrides.json`; ambiguous terminals that mean different places in
   different regions are handled by `web/region_overrides.json`; PDF spelling
   noise via `web/aliases.json`. Endpoints were audited against PSGC 3Q 2026
-  boundaries (`faeldon/philippines-json-maps`): 2,487 routes now have both
+  boundaries (`faeldon/philippines-json-maps`): 2,470 routes now have both
   endpoints and 2,184 have OSRM geometry. Some route-level points remain
   deliberately unresolved instead of keeping a wrong province match.
 - **Endpoint parsing is heuristic.** Names such as `ROUTE 1 BUTUAN INTRA-CITY`
