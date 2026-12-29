@@ -216,11 +216,26 @@ def main() -> None:
     aliases = load_aliases()
     region_overrides = load_region_overrides()
 
+    existing_geo = {}
+    if OUT.exists():
+        for g in json.loads(OUT.read_text(encoding="utf-8")):
+            existing_geo[g["id"]] = g
+
     out = []
     stats = {"geocoded": 0, "city_estimate": 0, "unknown": 0}
     oc = {"applied": 0, "skipped": 0, "vetoed": 0, "pending": 0}
     both = 0
     for r in routes:
+        # Preserve pre-resolved GTFS rows (e.g., sakayph/gtfs LTFRB_PUB) whose
+        # exact stop coordinates are already authoritative and not in Nominatim cache.
+        if r.get("route_status") == "gtfs_pub_bus" and r["id"] in existing_geo:
+            rec = existing_geo[r["id"]]
+            stats[rec["origin_status"]] += 1
+            stats[rec["destination_status"]] += 1
+            if rec.get("origin") and rec.get("destination"):
+                both += 1
+            out.append(rec)
+            continue
         route_overrides = overrides
         regional = region_overrides.get(r.get("region"), {})
         if regional:

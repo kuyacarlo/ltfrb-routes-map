@@ -56,11 +56,11 @@
 <div id="side">
   <header>
     <h1>LTFRB Route Explorer</h1>
-    <div class="sub">Jeepney (PUJ) &amp; UV Express routes from official LTFRB lists · approximate map pins · bus routes not included yet</div>
+    <div class="sub">Jeepney (PUJ), UV Express &amp; Metro Manila Bus (PUB) routes · official lists + DOTC/DOTr GTFS</div>
   </header>
   <div id="filters">
     <select id="fRegion" aria-label="Filter by region"><option value="">All regions</option></select>
-    <select id="fType" aria-label="Filter by vehicle type"><option value="">All vehicles</option><option value="PUJ">Jeepney (PUJ)</option><option value="UVX">UV Express</option></select>
+    <select id="fType" aria-label="Filter by vehicle type"><option value="">All vehicles</option><option value="PUJ">Jeepney (PUJ)</option><option value="UVX">UV Express</option><option value="PUB">Bus (PUB)</option></select>
     <select id="fStatus" aria-label="Filter by route status"><option value="">All approval statuses</option></select>
     <select id="fGeo" aria-label="Filter by map accuracy"><option value="">Any map pin</option><option value="both">Both ends mapped</option><option value="partial">At least one end mapped</option><option value="none">Not on map yet</option></select>
     <input id="fQ" type="search" placeholder="Search a place, route, or town…" aria-label="Search routes">
@@ -77,7 +77,7 @@
 <div id="notice"></div>
 <div id="provenance" role="region" aria-label="Data provenance">
   <h3>About this map (what's real vs. estimated)</h3>
-  <p><b>What's official:</b> Route names and vehicle types come from LTFRB PDF lists (<span id="provSources"></span> files). These lists cover jeepneys (PUJ) and UV Express — <b>city and provincial buses (PUB) are not in those lists yet</b>.</p>
+  <p><b>What's official:</b> Jeepney (PUJ) and UV Express names come from LTFRB PDF lists (<span id="provSources"></span> files). Metro Manila bus (PUB) routes come from the DOTC/DOTr GTFS mirror (<code>sakayph/gtfs</code>).</p>
   <p><b>What's estimated:</b> The PDFs do not include GPS coordinates, stops, fares, or schedules. Start and end pins are matched using <a href="https://nominatim.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> plus manual fixes in <code>web/overrides.json</code>. <em>City approx.</em> means we only know the town or city center.</p>
   <p id="provGeo">Solid lines follow roads from <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>. Dashed lines are straight guesses between two towns.</p>
   <p>Open data: <a href="https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map" target="_blank" rel="noopener">Download dataset (Hugging Face)</a> · <a href="https://github.com/kuyacarlo/ltfrb-routes-map" target="_blank" rel="noopener">Source code</a>.</p>
@@ -234,7 +234,7 @@ function select(id, scroll) {
   const r = ROUTES.find(x=>x.id===id); if (!r) return;
   const g = GEO[id];
   let latlng = [12.5, 122.5];
-  const vehicle = r.transpo_type === 'PUJ' ? 'Jeepney (PUJ)' : r.transpo_type === 'UVX' ? 'UV Express' : r.transpo_type;
+  const vehicle = r.transpo_type === 'PUJ' ? 'Jeepney (PUJ)' : r.transpo_type === 'UVX' ? 'UV Express' : r.transpo_type === 'PUB' ? 'Bus (PUB)' : r.transpo_type;
   let html = `<div style="padding:12px 16px">
     <b>${esc(r.route_name)}</b><br>
     <span style="color:#555">${esc(r.region_label)} · ${esc(vehicle)} · ${esc(r.route_status_label)}</span><br><br>`;
@@ -343,7 +343,7 @@ Promise.all([
     document.getElementById('provGeo').innerHTML =
       `Solid lines follow roads from <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> (${n.toLocaleString()} routes). Dashed lines are straight guesses between two towns. No stops, fares, or schedules are published in the LTFRB PDFs.`;
     document.getElementById('provUpdated').textContent =
-      `Updated ${META.last_updated ? new Date(META.last_updated).toLocaleDateString() : 'unknown'} · ${META.route_count?.toLocaleString() ?? ROUTES.length} jeepney & UV Express routes.`;
+      `Updated ${META.last_updated ? new Date(META.last_updated).toLocaleDateString() : 'unknown'} · ${META.route_count?.toLocaleString() ?? ROUTES.length} routes (PUJ, UVX & Metro Manila PUB).`;
   }
   const regions = [...new Set(routes.map(r=>r.region))].sort();
   for (const reg of regions) {

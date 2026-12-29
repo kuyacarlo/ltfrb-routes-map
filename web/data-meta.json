@@ -1,11 +1,12 @@
 {
-  "last_updated": "2026-12-29T15:52:54.436926+00:00",
-  "route_count": 6502,
+  "last_updated": "2026-12-29T16:10:23.386081+00:00",
+  "route_count": 6600,
   "source_files": [
     "PUJ Routes with Consolidated Entities.csv",
     "PUJ Routes without Consolidated Entities.csv",
     "UVE Routes with Consolidated Entities.csv",
-    "UVE Routes without Consolidated Entities.csv"
+    "UVE Routes without Consolidated Entities.csv",
+    "sakayph/gtfs routes.txt (LTFRB_PUB)"
   ],
   "pipeline": {
     "routes": "scripts/consolidate.py (output/**/*.csv \u2192 routes.json)",
