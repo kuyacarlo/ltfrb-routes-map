@@ -75,6 +75,6 @@ def test_stage_dataset_writes_card_and_artifacts(tmp_path):
     assert "Open Database License (ODbL)" in card
     assert "OpenStreetMap contributors" in card
     assert not re.search(r"\{\{\w+\}\}", card)
-    assert staged["summary"]["routes"] == 6502
+    assert staged["summary"]["routes"] == 6600
     assert "data/routes.parquet" in staged["files"]
     assert "README.md" in staged["files"]

@@ -113,33 +113,37 @@ make verify-public       # check dataset, live map, and Space against web/data-m
 
 ## Getting official bus (PUB) routes
 
-The current LTFRB `routes-with-consolidated-entities` page (85 table cells) only
-publishes **PUJ (jeepney)** and **UVEX (UV Express)** lists — **zero PUB (city
-or provincial bus) routes**. To add official bus routes, use these sources:
+The LTFRB `routes-with-consolidated-entities` page (85 table cells) only
+publishes **PUJ (jeepney)** and **UVEX (UV Express)** lists. Metro Manila
+**PUB (bus)** routes are now ingested via `scripts/ingest_pub_gtfs.py` from
+the official DOTC/DOTr GTFS mirror (`sakayph/gtfs`): **98 unique `LTFRB_PUB`
+routes** (deduplicated from 189 directional route IDs), using real GTFS stop
+sequences as geometry.
+
+To expand provincial/regional PUB coverage beyond Metro Manila:
 
 1. **LTFRB Memorandum Circulars (official PDFs):** e.g. MC 2020-051 series
    (provincial buses entering/bypassing Metro Manila) and Service Contracting
    route lists via <https://ltfrb.gov.ph> or UP Law Center ONAR.
-2. **Open GTFS feed (`sakayph/gtfs`):** `routes.txt` contains
-   LTFRB-franchised city bus, P2P, and regular routes tagged `agency_id=LTFRB`
-   along with stops and shapes (`github.com/sakayph/gtfs`).
-3. **OpenStreetMap relations:** mapped routes tagged
+2. **OpenStreetMap relations:** mapped routes tagged
    `network="LTFRB National Capital Region"` (or the matching regional office)
    under the Philippine public transport tagging guidelines.
-4. **FOI / LGU LPTRP requests:** consolidated-entity spreadsheets or GIS
+3. **FOI / LGU LPTRP requests:** consolidated-entity spreadsheets or GIS
    shapefiles for provincial/regional PUB routes can be requested via Freedom
    of Information or regional LTFRB offices.
 
 ## Known gaps
 
-- **Geocoding coverage is partial.** 7,153 endpoints are `geocoded`, 1,064 are
-  `city_estimate`, and 4,787 are `unknown`. Slang terminals are handled via
-  `web/overrides.json`; ambiguous terminals that mean different places in
-  different regions are handled by `web/region_overrides.json`; PDF spelling
-  noise via `web/aliases.json`. Endpoints were audited against PSGC 3Q 2026
-  boundaries (`faeldon/philippines-json-maps`): 2,470 routes now have both
-  endpoints and 2,184 have OSRM geometry. Some route-level points remain
-  deliberately unresolved instead of keeping a wrong province match.
+- **Geocoding coverage is partial.** Across all 6,600 routes (6,502 PUJ/UVX +
+  98 Metro Manila PUB from DOTC/DOTr GTFS), **7,349** endpoints are `geocoded`,
+  **1,064** are `city_estimate`, and **4,787** are `unknown`; **2,568** routes
+  have both endpoints and **2,282** have line geometry (2,184 OSRM + 98 GTFS
+  stop paths). Slang terminals are handled via `web/overrides.json`; ambiguous
+  terminals that mean different places in different regions are handled by
+  `web/region_overrides.json`; PDF spelling noise via `web/aliases.json`.
+  Endpoints were audited against PSGC 3Q 2026 boundaries
+  (`faeldon/philippines-json-maps`). Some route-level points remain deliberately
+  unresolved instead of keeping a wrong province match.
 - **Endpoint parsing is heuristic.** Names such as `ROUTE 1 BUTUAN INTRA-CITY`
   or multi-stop chains can produce imperfect origin/destination text.
 - **Ambiguous bare names** (`STA MARIA`, `SAN ISIDRO`, …) may resolve to the
