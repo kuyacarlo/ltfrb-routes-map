@@ -137,7 +137,7 @@ To expand provincial/regional PUB coverage beyond Metro Manila:
 - **Geocoding coverage is partial.** Across all 6,600 routes (6,502 PUJ/UVX +
   98 Metro Manila PUB from DOTC/DOTr GTFS), **7,349** endpoints are `geocoded`,
   **1,064** are `city_estimate`, and **4,787** are `unknown`; **2,568** routes
-  have both endpoints and **2,282** have line geometry (2,184 OSRM + 98 GTFS
+  have both endpoints and **2,253** have line geometry (2,155 OSRM + 98 GTFS
   stop paths). Slang terminals are handled via `web/overrides.json`; ambiguous
   terminals that mean different places in different regions are handled by
   `web/region_overrides.json`; PDF spelling noise via `web/aliases.json`.
