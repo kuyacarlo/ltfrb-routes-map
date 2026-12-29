@@ -2738,6 +2738,13 @@
       "name": "San Roque, Koronadal, South Cotabato, Soccsksargen, 9506, Philippines",
       "why": "Route SAN ROQUE-PUBLIC MARKET TERMINAL (KORONADAL CITY); c0 relation/10903146 administrative San Roque, Koronadal, South Cotabato.",
       "osm": "relation/10903146"
+    },
+    "GENERAL SANTOS CITY": {
+      "lat": 6.1122217,
+      "lon": 125.1721893,
+      "name": "General Santos, Soccsksargen, 9500, Philippines",
+      "osm": "relation/14144757",
+      "why": "Replaces random POI match (Southern Philippines Tribal Missions Foundation) with the cached General Santos city center coordinates."
     }
   },
   "region_4a_calabarzon": {
